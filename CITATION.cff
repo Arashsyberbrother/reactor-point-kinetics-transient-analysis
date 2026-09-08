@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software or benchmark data in your research, please cite it using the metadata below."
+title: "Reactor Point Kinetics & Transient Analysis"
+version: 0.1.0
+date-released: 2026-09-08
+authors:
+  - family-names: "Mohammadrezaei"
+    given-names: "Arash"
+    email: "arashrezaii28@gmail.com"
+url: "https://github.com/Arashsyberbrother/reactor-point-kinetics-transient-analysis"
+repository-code: "https://github.com/Arashsyberbrother/reactor-point-kinetics-transient-analysis"
+abstract: >-
+  A reproducible, research-quality Python implementation of the 7-ODE Point
+  Reactor Kinetics Equations (PRKE) with 6 delayed-neutron precursor groups
+  for thermal-neutron fission of U-235. Includes custom stiff implicit time
+  integrators (BDF2, Crank-Nicolson, Backward Euler), high-accuracy adaptive
+  Radau IIA reference solver, exact analytical Inhour step benchmark via Cauchy
+  residue theory, singular-perturbation Prompt Jump Approximation analysis,
+  and extensive numerical convergence and sensitivity benchmarks.
+keywords:
+  - nuclear-engineering
+  - computational-reactor-physics
+  - point-reactor-kinetics
+  - delayed-neutrons
+  - inhour-equation
+  - stiff-ode-solvers
+  - bdf2
+  - verification-and-validation
+license: MIT

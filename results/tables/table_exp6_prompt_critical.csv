@@ -1,0 +1,10 @@
+Quantity,Value,Notes
+Reactivity Insertion,+1.05 $ (6.827100e-03 Delta k/k),Prompt supercritical regime ($ >= 1.00)
+Total Delayed Fraction beta,6.502000e-03,Prompt critical threshold
+Prompt Generation Time Lambda,5.0000e-05 s,50 microseconds
+Approximate Prompt Growth Rate,+6.5020 s^-1,(rho - beta) / Lambda
+Approximate Prompt Period,0.1538 s,1 / omega_prompt
+Simulation Duration,50.0 ms (0.05 s),Prompt-dominated transient with characteristic timescale ~154 ms (tau_prompt = 153.8 ms)
+Final Power n(50ms) [Radau Reference],9.2426,Full 7-ODE numerical solution including early precursor emissions
+Final Power n(50ms) [Pure Prompt Model],1.3842,n0 * exp((rho - beta)*t / Lambda)
+BDF2 vs Radau Reference Linf,4.1079e-06,Fine numerical timestep dt=50.0 microseconds (resolves tau_prompt ~ 154 ms)

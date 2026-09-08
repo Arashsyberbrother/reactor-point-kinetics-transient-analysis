@@ -1,0 +1,12 @@
+Quantity,Value,Notes
+Reactivity Insertion,-0.20 $ (-1.300400e-03 Delta k/k),Negative sub-prompt-critical step
+Dominant Eigenvalue omega_0,-8.810165e-03 s^-1,Dominant delayed decay root
+Asymptotic Reactor Period T,-113.5052 s,Negative asymptotic period
+Prompt Timescale tau_prompt,6.394351e-03 s,Lambda / (beta + |rho|)
+Prompt Drop (PJA Asymptotic Limit),0.833333,n0 / (1 + |$|)
+Numerical Power at 5*tau_prompt,0.833901,Evaluated at t=3.0000e-02 s
+PJA vs Numerical Discrepancy,5.6718e-04 (0.057%),Asymptotic sanity check
+Radau vs Exact Analytical Benchmark Linf,2.4731e-11,Adaptive reference accuracy
+BDF2 vs Exact Analytical Benchmark Linf,1.8052e-03,dt=0.001 s
+Crank-Nicolson vs Exact Benchmark Linf,1.2451e-04,dt=0.001 s
+Implicit Euler vs Exact Benchmark Linf,4.4813e-03,dt=0.001 s

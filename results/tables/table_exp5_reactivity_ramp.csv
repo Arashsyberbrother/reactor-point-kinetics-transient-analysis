@@ -1,0 +1,10 @@
+Quantity,Value,Notes
+Ramp Rate gamma,+0.050 $/s (3.251000e-04 Delta k/k/s),Linear continuous reactivity insertion
+Total Simulation Duration,15.0 s,Ramp reaches +$0.75
+Final Reactivity rho(15s),+0.75 $ (4.876500e-03 Delta k/k),Near prompt-critical boundary
+Initial Power n(0),1.0000,Critical equilibrium
+Final Power n(15s) [Radau Reference],68.8684,Multiplication factor ~ 13.9x initial power
+Final Power n(15s) [BDF2],68.8684,dt=0.001 s
+BDF2 vs Radau Reference Linf,2.0009e-04,dt=0.001 s
+Crank-Nicolson vs Radau Reference Linf,2.2561e-04,dt=0.001 s
+Implicit Euler vs Radau Reference Linf,5.6580e-02,dt=0.001 s

@@ -1,0 +1,13 @@
+Study,Parameter Value,Prompt Timescale tau_prompt (s),Power at t=10ms,Power at t=100ms
+Prompt Generation Time Lambda,1.0e-06 s,1.922485e-04,1.2512,1.2621
+Prompt Generation Time Lambda,1.0e-05 s,1.922485e-03,1.2494,1.2617
+Prompt Generation Time Lambda,5.0e-05 s,9.612427e-03,1.1618,1.2598
+Prompt Generation Time Lambda,1.0e-04 s,1.922485e-02,1.1014,1.2562
+Prompt Generation Time Lambda,5.0e-04 s,9.612427e-02,1.0247,1.1630
+6-Group vs 1-Group Fidelity,1-Effective-Group Model,9.612427e-03,1.1094,1.2519
+6-Group vs 1-Group Fidelity,Max Transient Discrepancy,Max Rel Error = 37.09%,t_peak_error = 30.00 s,Asymptotes to < 2% at t=30s
+Ramp Rate Sensitivity,+0.01 $/s,t_prompt_crit = 100.00 s,n(t=1s) = 1.012,n(t_crit) = N/A
+Ramp Rate Sensitivity,+0.02 $/s,t_prompt_crit = 50.00 s,n(t=1s) = 1.023,n(t_crit) = N/A
+Ramp Rate Sensitivity,+0.05 $/s,t_prompt_crit = 20.00 s,n(t=1s) = 1.061,n(t_crit) = N/A
+Ramp Rate Sensitivity,+0.10 $/s,t_prompt_crit = 10.00 s,n(t=1s) = 1.129,n(t_crit) = 31066.597103728385
+Ramp Rate Sensitivity,+0.20 $/s,t_prompt_crit = 5.00 s,n(t=1s) = 1.293,n(t_crit) = 702.521382752959

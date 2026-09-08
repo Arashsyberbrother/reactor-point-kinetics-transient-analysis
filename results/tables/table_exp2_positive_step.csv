@@ -1,0 +1,12 @@
+Quantity,Value,Notes
+Reactivity Insertion,+0.20 $ (1.300400e-03 Delta k/k),Positive sub-prompt-critical step
+Dominant Eigenvalue omega_0,+2.708842e-02 s^-1,Positive dominant mode
+Asymptotic Reactor Period T,36.9162 s,Stable asymptotic e-folding period
+Prompt Timescale tau_prompt,9.565442e-03 s,Lambda / (beta - rho)
+Prompt Jump (PJA Asymptotic Limit),1.250000,n0 / (1 - $)
+Numerical Power at 5*tau_prompt,1.252493,Evaluated at t=5.0000e-02 s
+PJA vs Numerical Discrepancy,2.4933e-03 (0.25%),Asymptotic singular perturbation error
+Radau vs Exact Analytical Benchmark Linf,5.6281e-11,Adaptive 5th-order reference accuracy
+BDF2 vs Exact Analytical Benchmark Linf,1.3727e-03,dt=0.001 s
+Crank-Nicolson vs Exact Benchmark Linf,8.2957e-05,dt=0.001 s
+Implicit Euler vs Exact Benchmark Linf,4.5643e-03,dt=0.001 s

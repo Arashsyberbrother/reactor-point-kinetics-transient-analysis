@@ -1,0 +1,11 @@
+Quantity,Value,Notes
+Scram Reactivity Insertion,-5.00 $ (-3.251000e-02 Delta k/k),Deep subcritical shutdown
+Dominant Eigenvalue omega_0,-1.231532e-02 s^-1,Governed by longest-lived precursor lambda_1=0.0124 s^-1
+Asymptotic Reactor Period T,-81.1997 s,Asymptotic stable shutdown decay period
+Prompt Timescale tau_prompt,1.281546e-03 s,Lambda / (beta + |rho|)
+Prompt Drop (PJA Asymptotic Limit),0.166667,n0 / (1 + 5) = 1/6
+Numerical Power at 5*tau_prompt,0.167188,Evaluated at t=6.0000e-03 s
+Radau vs Exact Analytical Benchmark Linf,3.8715e-13,Adaptive reference accuracy over 200 s
+BDF2 vs Exact Analytical Benchmark Linf,8.6181e-02,dt=0.001 s
+Crank-Nicolson vs Exact Benchmark Linf,1.6310e-02,dt=0.001 s
+Implicit Euler vs Exact Benchmark Linf,8.7902e-02,dt=0.001 s
