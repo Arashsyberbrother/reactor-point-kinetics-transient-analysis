@@ -71,8 +71,8 @@ The residue completeness identity $\sum_{j=0}^6 A_j = 1.0$ is verified to within
 ### Benchmark 4: Deep Reactor Scram (Exp 4)
 - **Configuration:** Instantaneous shutdown rod insertion $\rho = -5.00\$$ ($-3.251 \times 10^{-2}\,\Delta k/k$), $t \in [0, 200\text{ s}]$.
 - **Spectral Characteristics:** Dominant eigenvalue $\omega_0 = -1.2315 \times 10^{-2}\text{ s}^{-1}$, asymptotic decay period $T = -81.20\text{ s}$.
-- **Prompt Drop Physics:** $\tau_{\text{prompt}} = 1.28\text{ ms}$. PJA prompt drop: $n(0^+) = \frac{1}{1 + 5} n_0 = \frac{1}{6} \approx 0.1667$.
-- **Numerical Power at $5\tau_{\text{prompt}}$ ($t = 6\text{ ms}$):** $n(6\text{ ms}) = 0.1672$.
+- **Prompt Drop Physics:** $\tau_{\text{prompt}} = 1.28\text{ ms}$. PJA asymptotic prompt-jump limit: $n(0^+) = \frac{1}{1 + 5} n_0 = \frac{1}{6} \approx 0.1667$.
+- **Numerical Power at $5\tau_{\text{prompt}}$ ($t = 6\text{ ms}$):** $n(6\text{ ms}) = 0.1672$, demonstrating the rapid prompt drop toward the asymptotic limit.
 - **Precursor Tail:** Beyond $t > 1\text{ s}$, power decay rate is strictly governed by the slowest precursor group decay constant $\lambda_1 = 0.0124\text{ s}^{-1}$. Even a massive $-5\$$ insertion cannot force power to zero faster than precursor decay allows.
 - **Reference Accuracy:** Radau IIA vs. Exact Analytical Benchmark over $200\text{ s}$: $L_\infty = 3.87 \times 10^{-13}$.
 

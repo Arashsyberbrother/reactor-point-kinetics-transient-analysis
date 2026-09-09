@@ -16,7 +16,7 @@ where the fission production operator is:
 
 $$\mathcal{F}[\Phi] = \int_0^\infty \nu(E') \Sigma_f(\mathbf{r}, E') \Phi(\mathbf{r}, E', t) dE'$$
 
-### 1.1 The Space-Time Factorization Ansatz (Henry-Wirth Formulation)
+### 1.1 The Space-Time Factorization Ansatz (Henry's Adjoint Formulation)
 
 To isolate the global amplitude dynamics from spatial flux shape changes, the neutron flux is factored into:
 
@@ -186,9 +186,9 @@ $$n(0^+) \approx \frac{\Lambda}{\beta - \rho} \sum_{i=1}^6 \lambda_i \left( \fra
 
 ### 4.3 Physical Consequences
 
-- **Positive Step ($\$ = +0.20$):** $n(0^+) = \frac{1}{1 - 0.20} n_0 = 1.25\, n_0$. The neutron population immediately jumps by +25% within $\approx 5\tau_{\text{prompt}} \approx 48\text{ ms}$, after which it transitions to slow delayed-neutron driven growth.
-- **Negative Step ($\$ = -0.20$):** $n(0^+) = \frac{1}{1 + 0.20} n_0 = 0.8333\, n_0$ (-16.7% prompt drop).
-- **Reactor Scram ($\$ = -5.00$):** $n(0^+) = \frac{1}{1 + 5.00} n_0 = \frac{1}{6} n_0 \approx 0.1667\, n_0$. The flux drops immediately to $\approx 16.7\%$ of full power, followed by a persistent decay tail governed by precursor half-lives.
+- **Positive Step ($\$ = +0.20$):** In the small-$\Lambda$ asymptotic limit, the PJA predicts $n(0^+) = \frac{1}{1 - 0.20} n_0 = 1.25\, n_0$. The full ODE solution exhibits a rapid prompt response approaching this value (reaching $1.2525$ within $\approx 5\tau_{\text{prompt}} \approx 48\text{ ms}$), after which it transitions to slow delayed-neutron driven growth.
+- **Negative Step ($\$ = -0.20$):** In the small-$\Lambda$ asymptotic limit, the PJA predicts $n(0^+) = \frac{1}{1 + 0.20} n_0 = 0.8333\, n_0$ (-16.7% prompt drop; reaching $0.8339$ within $5\tau_{\text{prompt}} \approx 32\text{ ms}$).
+- **Reactor Scram ($\$ = -5.00$):** In the small-$\Lambda$ asymptotic limit, the PJA predicts a rapid prompt drop to $n(0^+) = \frac{1}{1 + 5.00} n_0 = \frac{1}{6} n_0 \approx 0.1667\, n_0$ (actual ODE power drops to $0.1672$ within $5\tau_{\text{prompt}} \approx 6.4\text{ ms}$), followed by a persistent decay tail governed by precursor decay constants (slowest half-life $T_{1/2, 1} \approx 55.72\text{ s}$, mean lifetime $\tau_1 \approx 80.65\text{ s}$).
 
 ### 4.4 Regime of Validity & Breakdown
 

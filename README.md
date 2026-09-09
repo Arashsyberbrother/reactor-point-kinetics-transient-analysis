@@ -36,7 +36,7 @@ This repository implements a mathematically rigorous, reproducible computational
              └─ Neural ODEs / operator learning for coupled neutronic-thermal kinetics
 ```
 
-Where Project 2 determined the static spatial core flux distribution $\psi(\mathbf{r})$ and criticality eigenvalue $k_{\text{eff}}$, **Project 3 advances the portfolio into time-dependent kinetics**, simulating core transient behavior across time scales spanning five orders of magnitude ($10^{-5}\text{ s}$ prompt generation time to $80\text{ s}$ precursor half-lives).
+Where Project 2 determined the static spatial core flux distribution $\psi(\mathbf{r})$ and criticality eigenvalue $k_{\text{eff}}$, **Project 3 advances the portfolio into time-dependent kinetics**, simulating core transient behavior across time scales spanning five orders of magnitude ($10^{-5}\text{ s}$ prompt generation time to $\approx 81\text{ s}$ precursor mean lifetime; Group 1 half-life $T_{1/2, 1} \approx 55.72\text{ s}$, mean lifetime $\tau_1 \approx 80.65\text{ s}$).
 
 ---
 
@@ -44,7 +44,7 @@ Where Project 2 determined the static spatial core flux distribution $\psi(\math
 
 ### 2.1 The 7-ODE PRKE System
 
-Derived from the time-dependent Boltzmann neutron transport equation via Henry-Wirth spatial-energy adjoint factorization ($\Phi(\mathbf{r}, E, t) = \psi(\mathbf{r}, E) n(t)$), the normalized point kinetics system is formulated as 7 coupled ordinary differential equations:
+Derived from the time-dependent Boltzmann neutron transport equation via Henry's adjoint-weighted space-time factorization ($\Phi(\mathbf{r}, E, t) = \psi(\mathbf{r}, E) n(t)$), the normalized point kinetics system is formulated as 7 coupled ordinary differential equations:
 
 $$\frac{dn(t)}{dt} = \frac{\rho(t) - \beta}{\Lambda} n(t) + \sum_{i=1}^6 \lambda_i C_i(t) + S(t)$$
 
@@ -84,9 +84,9 @@ The PRKE system in vector state-space form is:
 
 $$\frac{d\mathbf{y}}{dt} = \mathbf{A}(t) \mathbf{y} + \mathbf{s}(t), \quad \mathbf{y} = [n, C_1, \dots, C_6]^T \in \mathbb{R}^7$$
 
-The Jacobian $\mathbf{A}(t)$ possesses an arrow (bordered diagonal) structure. Its 7 eigenvalues coincide with the roots of the Inhour equation:
+The Jacobian $\mathbf{A}(t)$ possesses an arrow (bordered diagonal) structure. For constant reactivity, the PRKE Jacobian is autonomous and its seven eigenvalues coincide with the seven real roots of the Inhour equation. For time-dependent reactivity $\rho(t)$, the system is non-autonomous; a single global Inhour spectrum does not apply, though the Jacobian spectrum may be interpreted instantaneously (local-in-time):
 - The stiff prompt eigenvalue is $\omega_6 \approx \frac{\rho - \beta}{\Lambda} \approx -130\text{ s}^{-1}$ at critical steady-state.
-- The slowest precursor decay mode is $-\lambda_1 = -0.0124\text{ s}^{-1}$ ($\tau_1 \approx 80.65\text{ s}$).
+- The slowest precursor decay mode is $-\lambda_1 = -0.0124\text{ s}^{-1}$ (precursor mean lifetime $\tau_1 = 1/\lambda_1 \approx 80.65\text{ s}$, half-life $T_{1/2, 1} \approx 55.72\text{ s}$).
 
 > [!NOTE]
 > **Stiffness Ratio Rigor:** At the critical steady state ($\rho = 0$), the dominant eigenvalue is $\omega_0 = 0$. Consequently, the naive stiffness ratio $\max |\text{Re}(\omega)| / \min |\text{Re}(\omega)|$ is **mathematically undefined**. Instead, stiffness is governed by the ratio between the prompt mode and the slowest decay mode: $\mathcal{S}_{\text{eff}} = |\omega_6| / |\lambda_1| \approx 130.08 / 0.0124 \approx 1.05 \times 10^4$.
@@ -150,7 +150,7 @@ All 8 experiments were executed automatically; numerical outputs were saved to `
 | **Exp 1** | Critical Null Transient ($1000\text{ s}$) | 20,000 steps without drift | Power drift $\le 3.95 \times 10^{-14}$; Precursor drift $\le 1.13 \times 10^{-13}$ |
 | **Exp 2** | $+0.20\$$ Step Transient ($50\text{ s}$) | Asymptotic period $T = 36.92\text{ s}$ | Radau vs. Exact: $L_\infty = 5.63 \times 10^{-11}$; PJA error: $0.25\%$ |
 | **Exp 3** | $-0.20\$$ Step Transient ($50\text{ s}$) | Asymptotic period $T = -113.51\text{ s}$ | Radau vs. Exact: $L_\infty = 2.47 \times 10^{-11}$; PJA error: $0.057\%$ |
-| **Exp 4** | $-\$5.00$ Deep Reactor Scram ($200\text{ s}$) | Immediate prompt drop to $1/6$ | Radau vs. Exact: $L_\infty = 3.87 \times 10^{-13}$; BDF2: $L_\infty = 8.62 \times 10^{-2}$ |
+| **Exp 4** | $-\$5.00$ Deep Reactor Scram ($200\text{ s}$) | Rapid prompt drop to asymptotic limit $1/6$ | Radau vs. Exact: $L_\infty = 3.87 \times 10^{-13}$; BDF2: $L_\infty = 8.62 \times 10^{-2}$ |
 | **Exp 5** | Linear Ramp ($+0.05\$/\text{s}$ over $15\text{ s}$) | Power reaches $68.87\times$ at $t=15\text{ s}$ | BDF2 vs. Radau: $L_\infty = 2.00 \times 10^{-4}$ (rel error $< 0.0003\%$) |
 | **Exp 6** | Prompt Supercritical ($+\$1.05$) | Timescale $\tau_{\text{prompt}} \approx 153.8\text{ ms}$ | BDF2 vs. Radau: $L_\infty = 4.11 \times 10^{-6}$ ($\Delta t = 50\,\mu\text{s}$) |
 | **Exp 7** | Convergence Order Study | Euler: $0.983$, CN: $2.000$, BDF2: $1.976$ | Confirms theoretical 1st and 2nd order convergence |
@@ -162,11 +162,11 @@ All 8 experiments were executed automatically; numerical outputs were saved to `
 
 #### 1. Positive Step Insertion & Prompt Jump Dynamics
 ![Figure 2: Positive Step Reactivity Transient](results/figures/fig2_positive_step.png)
-*Figure 2: Response to a $+0.20\$$ step insertion. The neutron population jumps instantaneously by $+25.0\%$ ($n(0^+) = n_0/(1-\$) = 1.250$), followed by delayed precursor buildup on a $T = 36.92\text{ s}$ period. Exact analytical Inhour solution coincides with Radau IIA reference ($L_\infty = 5.63 \times 10^{-11}$).*
+*Figure 2: Response to a $+0.20\$$ step insertion. Following reactivity insertion, the solution exhibits a rapid prompt response approaching the Prompt Jump Approximation in the small-$\Lambda$ asymptotic limit ($n(0^+)/n_0 = 1/(1-\$) = 1/(1-0.20) = 1.250$), followed by delayed precursor buildup on an asymptotic reactor period $T = 36.92\text{ s}$. Exact analytical Inhour solution coincides with Radau IIA reference ($L_\infty = 5.63 \times 10^{-11}$).*
 
 #### 2. Deep Reactor Scram & Persistent Precursor Decay Tail
 ![Figure 4: Deep Reactor Scram Transient](results/figures/fig4_scram_transient.png)
-*Figure 4: Response to a $-5.00\$$ scram. Power drops within $6\text{ ms}$ ($5\tau_{\text{prompt}}$) to exactly $n_0 / (1 + 5) = 1/6 \approx 0.1667$, after which shutdown power is strictly controlled by precursor radioactive decay ($\lambda_1 = 0.0124\text{ s}^{-1}, T_{1/2} = 55.7\text{ s}$).*
+*Figure 4: Response to a $-5.00\$$ scram. Power undergoes a rapid prompt drop within $6\text{ ms}$ ($5\tau_{\text{prompt}}$), approaching the asymptotic prompt-jump limit $n(0^+)/n_0 = 1 / (1 + 5) = 1/6 \approx 0.1667$ (actual ODE value $0.1672$ at $5\tau_p$), after which shutdown power is strictly controlled by precursor radioactive decay ($\lambda_1 = 0.0124\text{ s}^{-1}, T_{1/2} = 55.7\text{ s}$).*
 
 #### 3. Numerical Convergence Verification
 ![Figure 7: Numerical Convergence Study](results/figures/fig7_convergence_study.png)

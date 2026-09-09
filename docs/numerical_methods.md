@@ -37,13 +37,15 @@ with $a_{00}(t) = \frac{\rho(t) - \beta}{\Lambda}$.
 
 Stiffness in reactor kinetics arises from the vast disparity between:
 1. **Prompt Neutron Dynamics:** Timescale $\tau_{\text{prompt}} = \frac{\Lambda}{\beta - \rho} \sim 10^{-5} - 10^{-2}\text{ s}$, governed by neutron lifetime $\Lambda \approx 50\,\mu\text{s}$.
-2. **Delayed Precursor Dynamics:** Timescales $\tau_i = \frac{1}{\lambda_i} \approx 0.33 - 80.65\text{ s}$, governed by weak-force $\beta^-$ decay half-lives.
+2. **Delayed Precursor Dynamics:** Timescales $\tau_i = \frac{1}{\lambda_i} \approx 0.33 - 80.65\text{ s}$, governed by weak-force $\beta^-$ decay mean lifetimes (corresponding to half-lives $T_{1/2, i} \approx 0.23 - 55.72\text{ s}$).
 
 ### 2.2 Eigenvalue Spectrum Across Reactivity States
 
-The eigenvalues of $\mathbf{A}(t)$ coincide exactly with the roots of the Inhour equation:
+For constant reactivity $\rho$, the PRKE Jacobian $\mathbf{A}$ is autonomous and its seven eigenvalues coincide exactly with the roots of the Inhour equation:
 
 $$\det(\omega \mathbf{I} - \mathbf{A}) = 0 \iff \rho = \omega \left( \Lambda + \sum_{i=1}^6 \frac{\beta_i}{\omega + \lambda_i} \right)$$
+
+For time-dependent reactivity $\rho(t)$, the system is non-autonomous; a single global Inhour spectrum does not apply, though the Jacobian spectrum may be interpreted instantaneously (local-in-time).
 
 For the baseline system ($\beta = 0.006502, \Lambda = 50\,\mu\text{s}$), the spectrum spans:
 
