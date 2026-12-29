@@ -1,17 +1,6 @@
-"""
-Custom Implicit Euler (Backward Euler) Solver for PRKE.
+"""Fixed-step Backward Euler solver: (I - dt * A^{m+1}) y^{m+1} = y^m + dt * s^{m+1}."""
 
-Mathematical Formulation:
-    (I - dt * A^{m+1}) * y^{m+1} = y^m + dt * s^{m+1}
-
-Numerical Characteristics:
-    - Order of Accuracy: First-order, O(dt)
-    - Stability Classification: A-stable and L-stable (|R(-inf)| = 0)
-    - Damping: Strong monotonic damping of high-frequency stiff modes.
-    - Role: Robust baseline solver; primary 1st-order convergence reference.
-"""
-
-from typing import Tuple, Optional
+from typing import Tuple
 import numpy as np
 from scipy.linalg import solve
 from prke.models import PRKESystem

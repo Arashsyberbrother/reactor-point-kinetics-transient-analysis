@@ -1,19 +1,6 @@
-"""
-Custom Crank-Nicolson (Trapezoidal Rule) Solver for PRKE.
+"""Fixed-step Crank-Nicolson (trapezoidal) solver; 2nd-order A-stable (may ring on stiff steps)."""
 
-Mathematical Formulation:
-    (I - 0.5 * dt * A^{m+1}) * y^{m+1} = (I + 0.5 * dt * A^m) * y^m + 0.5 * dt * (s^m + s^{m+1})
-
-Numerical Characteristics:
-    - Order of Accuracy: Second-order, O(dt^2)
-    - Stability Classification: A-stable, but NOT L-stable (|R(-inf)| = 1).
-    - Stiff Mode Damping: Does NOT strongly damp high-frequency stiff modes.
-      When dt >> tau_prompt on abrupt reactivity steps, high-frequency prompt modes
-      pass undamped through the stability function and can produce numerical ringing.
-    - Role: Demonstration of 2nd-order convergence and oscillation behavior under stiffness.
-"""
-
-from typing import Tuple, Optional
+from typing import Tuple
 import numpy as np
 from scipy.linalg import solve
 from prke.models import PRKESystem

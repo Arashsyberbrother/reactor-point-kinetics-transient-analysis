@@ -1,25 +1,6 @@
-"""
-Custom 2nd-Order Backward Differentiation Formula (BDF2) Solver for PRKE.
+"""Fixed-step 2nd-order BDF2 solver; self-starts with one Backward Euler step."""
 
-Mathematical Formulation:
-    (3 * y^{m+1} - 4 * y^m + y^{m-1}) / (2 * dt) = A^{m+1} * y^{m+1} + s^{m+1}
-    ==> (3 * I - 2 * dt * A^{m+1}) * y^{m+1} = 4 * y^m - y^{m-1} + 2 * dt * s^{m+1}
-
-Startup Procedure:
-    Because BDF2 is a two-step multistep method, it requires y^{-1} or an initial step.
-    The first step (y^0 -> y^1) is performed using an implicit Backward Euler step at dt:
-        (I - dt * A^1) * y^1 = y^0 + dt * s^1
-
-Numerical Characteristics:
-    - Order of Accuracy: Second-order, O(dt^2)
-    - Stability Classification: A-stable (stability domain contains the entire open left
-      half-plane C^-; stability boundary crosses the imaginary axis at +/- i * sqrt(3)).
-    - Important Classification Notice: Standard multistep BDF2 is A-stable, but is
-      NOT labeled L-stable under standard rigorous numerical analysis classification.
-    - Role: Custom second-order implicit solver with stable damping.
-"""
-
-from typing import Tuple, Optional
+from typing import Tuple
 import numpy as np
 from scipy.linalg import solve
 from prke.models import PRKESystem
