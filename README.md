@@ -1,6 +1,6 @@
 # Reactor Point Kinetics & Transient Analysis
 
-[![CI - PRKE Automated Verification](https://img.shields.io/badge/tests-55%20passed-brightgreen.svg)](#verification--benchmark-summary)
+[![CI](https://github.com/Arashsyberbrother/reactor-point-kinetics-transient-analysis/actions/workflows/ci.yml/badge.svg)](https://github.com/Arashsyberbrother/reactor-point-kinetics-transient-analysis/actions/workflows/ci.yml)
 [![Python Version](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Verification: Exact Analytical Inhour](https://img.shields.io/badge/verification-exact%20analytical%20inhour-success.svg)](docs/verification_benchmarks.md)
